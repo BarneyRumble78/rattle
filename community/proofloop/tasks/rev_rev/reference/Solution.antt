@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from rev_rev.Spec use Statement, rev, snoc
+
+rev_snoc : (xs : List ℕ) (y : ℕ) → rev (snoc xs y) ≡ y ∷ rev xs
+unfolding rev snoc
+rev_snoc [] y = refl
+rev_snoc (x ∷ xs) y = rw (rev_snoc xs y) refl
+
+lemma : (xs : List ℕ) → rev (rev xs) ≡ xs
+unfolding rev
+lemma [] = refl
+lemma (x ∷ xs) = rw (rev_snoc (rev xs) x, lemma xs) refl
+
+pub solution : Statement
+solution = lemma

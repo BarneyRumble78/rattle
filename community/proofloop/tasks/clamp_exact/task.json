@@ -1,0 +1,19 @@
+{
+  "name": "clamp_exact",
+  "title": "Clamp a natural number to at most 10",
+  "level": 2,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "known_weak": false,
+  "seal": {
+    "files": {
+      "src/Check.antt": "4e18894984d0583ded9737b5293b84a55e3fdbb8517db9d80320095e46fdd529",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "cfcc28a6f9b18d22fe2782451dfc661be70dc698ec85e2f7fadc0571ac31c9c2"
+    },
+    "digest": "8cd43a16e90d4f839b430c456a58322623a3775ceaf3d07d6bbfdbb6b3295855",
+    "sealed_at": "2026-12-19T08:17:19Z"
+  }
+}

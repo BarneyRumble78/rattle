@@ -1,0 +1,15 @@
+-- SEALED. The statement of task `len_append`. The solution cannot change this file.
+from Prim.Native.Nat use suc, ℕ, ◌+◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+unfoldable pub len : List ℕ → ℕ
+len [] = 0
+len (x ∷ xs) = suc (len xs)
+
+unfoldable pub app : List ℕ → List ℕ → List ℕ
+app [] ys = ys
+app (x ∷ xs) ys = x ∷ app xs ys
+
+abbrev pub Statement : Type 0
+Statement = (xs ys : List ℕ) → len (app xs ys) ≡ len xs + len ys

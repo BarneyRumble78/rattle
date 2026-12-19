@@ -1,0 +1,5 @@
+from min_lower.Spec use Statement, smaller
+
+pub solution : Statement
+unfolding smaller
+solution a b = grind

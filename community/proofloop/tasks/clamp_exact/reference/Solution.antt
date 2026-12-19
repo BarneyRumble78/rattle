@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.Bool use leb
+from std.Bool use cond
+from std.Path use ◌≡◌
+from clamp_exact.Spec use Statement
+
+clamp : ℕ → ℕ
+clamp n = cond (leb n 10) n 10
+
+bounded : (n : ℕ) → clamp n ≤ 10
+unfolding clamp
+bounded n = grind
+
+fixes : (n : ℕ) → n ≤ 10 → clamp n ≡ n
+unfolding clamp
+fixes n h = grind
+
+pub solution : Statement
+solution = (clamp, bounded, fixes)

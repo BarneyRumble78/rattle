@@ -1,0 +1,18 @@
+{
+  "name": "rev_rev",
+  "title": "Reversing a list twice gives it back",
+  "level": 3,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "seal": {
+    "files": {
+      "src/Check.antt": "58d6c1a12467897ecff70bf43d1870c0568873aaf89c98d53814480bff30261e",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "e13e55df44cfe193604175d00a654d16fd8ee16aa490b82173ed3585f53d21bf"
+    },
+    "digest": "bd19e91dedb53bfd514fd3500074adc64ba9fa1862bbfbf6a053aa7a6752f412",
+    "sealed_at": "2026-12-19T08:14:25Z"
+  }
+}

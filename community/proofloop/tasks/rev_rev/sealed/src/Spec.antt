@@ -1,0 +1,15 @@
+-- SEALED. The statement of task `rev_rev`. The solution cannot change this file.
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+unfoldable pub snoc : List ℕ → ℕ → List ℕ
+snoc [] y = y ∷ []
+snoc (x ∷ xs) y = x ∷ snoc xs y
+
+unfoldable pub rev : List ℕ → List ℕ
+rev [] = []
+rev (x ∷ xs) = snoc (rev xs) x
+
+abbrev pub Statement : Type 0
+Statement = (xs : List ℕ) → rev (rev xs) ≡ xs

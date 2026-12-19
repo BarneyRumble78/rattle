@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from rle_weak.Solution use solution
+from rle_weak.Spec use Statement
+
+check : Statement
+check = solution

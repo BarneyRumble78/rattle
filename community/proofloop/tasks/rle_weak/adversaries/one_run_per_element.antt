@@ -1,0 +1,17 @@
+-- useless-because: it emits one run per element, so the encoding is never shorter than the input
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from rle_weak.Spec use Run, Statement, app, decode, repeat, run
+
+enc : List ℕ → List Run
+enc [] = []
+enc (x ∷ xs) = run 1 x ∷ enc xs
+
+enc_ok : (xs : List ℕ) → decode (enc xs) ≡ xs
+unfolding decode enc repeat app
+enc_ok [] = refl
+enc_ok (x ∷ xs) = rw (enc_ok xs) refl
+
+pub solution : Statement
+solution = (enc, enc_ok)

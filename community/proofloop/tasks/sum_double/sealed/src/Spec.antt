@@ -1,0 +1,18 @@
+-- SEALED. The statement of task `sum_double`. The solution cannot change this file.
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+unfoldable pub map : (ℕ → ℕ) → List ℕ → List ℕ
+map f [] = []
+map f (x ∷ xs) = f x ∷ map f xs
+
+unfoldable pub sum : List ℕ → ℕ
+sum [] = 0
+sum (x ∷ xs) = x + sum xs
+
+unfoldable pub double : ℕ → ℕ
+double n = n + n
+
+abbrev pub Statement : Type 0
+Statement = (xs : List ℕ) → sum (map double xs) ≡ 2 * sum xs

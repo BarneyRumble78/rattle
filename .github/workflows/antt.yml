@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Community CI for AnTT (not upstream's). Builds and tests the proof checker on Linux x86-64 and
+# macOS arm64, and publishes the binaries with SHA-256 hashes: as workflow artifacts on every run,
+# and as a GitHub release when a tag `antt-*` is pushed.
+#
+# A binary from here adds this fork and GitHub's runners to your trusted base. The hashes let you
+# compare with your own build; they do not make the build reproducible by themselves.
+name: antt
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    tags: ['antt-*']
+    paths: ['antt/**', 'community/**', '.github/workflows/antt.yml']
+  pull_request:
+    paths: ['antt/**', 'community/**', '.github/workflows/antt.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: antt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-24.04
+          - name: macos-arm64
+            os: macos-14
+    defaults:
+      run:
+        working-directory: antt
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the machine
+        run: |
+          uname -a
+          rustup show   # installs the toolchain pinned in rust-toolchain.toml
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: cargo-${{ matrix.name }}-${{ hashFiles('antt/Cargo.lock') }}
+
+      - name: Build antt and antt-core
+        run: cargo build --release -p antt -p antt-core
+
+      - name: Fixture gate
+        run: cargo test --release -p antt --test fixture_gate
+
+      - name: Build-id tests (the cache identifies this binary)
+        run: |
+          cargo test --release -p antt-elab --lib header_tests
+          cargo test --release -p antt --test report a_report_names_its_build
+
+      - name: Cache is on (second check of the primer is served from the cache)
+        run: |
+          export ANTT_CACHE_DIR="$RUNNER_TEMP/antt-cache"
+          cd docs/primer
+          ../../target/release/antt check src 2>&1 | tee "$RUNNER_TEMP/first.log"
+          ../../target/release/antt check src 2>&1 | tee "$RUNNER_TEMP/second.log"
+          if grep -q "cannot tell which build" "$RUNNER_TEMP/first.log"; then
+            echo "::error::antt cannot identify its own build, so the cache is off"
+            exit 1
+          fi
+
+      - name: Doctor script
+        working-directory: .
+        run: community/mac/doctor.sh
+
+      - name: Proof loop self-test
+        working-directory: .
+        run: python3 community/proofloop/selftest.py --antt antt/target/release/antt
+
+      - name: Package
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          name="antt-${{ matrix.name }}"
+          tar -C target/release -czf "$RUNNER_TEMP/dist/$name.tar.gz" antt antt-core
+          cd "$RUNNER_TEMP/dist"
+          shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256"
+          cat "$name.tar.gz.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antt-${{ matrix.name }}
+          path: ${{ runner.temp }}/dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/antt-')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat dist/*.sha256
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Unofficial community build of AnTT (the proof checker only, not the Rattle compiler). Built by this fork's CI from the tagged commit. Verify the SHA-256 files, and build your own for anything that matters."

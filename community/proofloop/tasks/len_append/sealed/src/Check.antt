@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from len_append.Solution use solution
+from len_append.Spec use Statement
+
+check : Statement
+check = solution

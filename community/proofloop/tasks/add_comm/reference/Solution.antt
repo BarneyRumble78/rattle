@@ -1,0 +1,4 @@
+from add_comm.Spec use Statement
+
+pub solution : Statement
+solution a b = omega

@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from rev_rev.Solution use solution
+from rev_rev.Spec use Statement
+
+check : Statement
+check = solution

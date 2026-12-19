@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from sum_double.Solution use solution
+from sum_double.Spec use Statement
+
+check : Statement
+check = solution

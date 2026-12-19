@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from add_comm.Solution use solution
+from add_comm.Spec use Statement
+
+check : Statement
+check = solution

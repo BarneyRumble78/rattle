@@ -1,0 +1,18 @@
+{
+  "name": "sum_double",
+  "title": "Summing doubled elements doubles the sum",
+  "level": 2,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "seal": {
+    "files": {
+      "src/Check.antt": "4cf923551fc340fcde6ddf4cebbe3279574890dd22c0871820196d4c6ff852d3",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "a2410680314e1012770600364499a8423f1adf2aa01810c0d51a73439be864cd"
+    },
+    "digest": "085443b7a228eb15800dc3c9258bfbf34923d3c8c2463741aae7df52b4eb0543",
+    "sealed_at": "2026-12-19T08:14:25Z"
+  }
+}

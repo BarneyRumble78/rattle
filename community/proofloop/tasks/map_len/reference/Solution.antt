@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from map_len.Spec use Statement, len, map
+
+lemma : (f : ℕ → ℕ) (xs : List ℕ) → len (map f xs) ≡ len xs
+unfolding len map
+lemma f [] = refl
+lemma f (x ∷ xs) = omega (lemma f xs)
+
+pub solution : Statement
+solution = lemma

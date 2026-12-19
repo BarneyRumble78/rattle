@@ -1,0 +1,22 @@
+-- SEALED. The statement of task `rle_weak`. The solution cannot change this file.
+from Prim.Native.Nat use suc, zero, ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+unfoldable pub app : List ℕ → List ℕ → List ℕ
+app [] ys = ys
+app (x ∷ xs) ys = x ∷ app xs ys
+
+unfoldable pub repeat : ℕ → ℕ → List ℕ
+repeat zero v = []
+repeat (suc n) v = v ∷ repeat n v
+
+pub data Run : Type 0 where
+  run : ℕ → ℕ → Run
+
+unfoldable pub decode : List Run → List ℕ
+decode [] = []
+decode (run n v ∷ rs) = app (repeat n v) (decode rs)
+
+abbrev pub Statement : Type 0
+Statement = (enc : List ℕ → List Run) × ((xs : List ℕ) → decode (enc xs) ≡ xs)

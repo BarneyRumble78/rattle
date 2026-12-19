@@ -1,0 +1,15 @@
+-- SEALED. The statement of task `map_len`. The solution cannot change this file.
+from Prim.Native.Nat use suc, ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+unfoldable pub len : List ℕ → ℕ
+len [] = 0
+len (x ∷ xs) = suc (len xs)
+
+unfoldable pub map : (ℕ → ℕ) → List ℕ → List ℕ
+map f [] = []
+map f (x ∷ xs) = f x ∷ map f xs
+
+abbrev pub Statement : Type 0
+Statement = (f : ℕ → ℕ) (xs : List ℕ) → len (map f xs) ≡ len xs

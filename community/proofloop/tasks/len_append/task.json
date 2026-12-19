@@ -1,0 +1,18 @@
+{
+  "name": "len_append",
+  "title": "Length of an append is the sum of the lengths",
+  "level": 2,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "seal": {
+    "files": {
+      "src/Check.antt": "a13ec8dd9f10290b0e9e02ebbc1c59b12a09df2af7e79aa5ba459f6a809b0b27",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "eb2be491bb6dbda1030ff51cccb365dccd09f0687bd79cff13e800585fe4eb60"
+    },
+    "digest": "92f3fc722b9f138dc6afb752428688337301c8c949e992956fcb7bdd7bfbb4d6",
+    "sealed_at": "2026-12-19T08:14:25Z"
+  }
+}

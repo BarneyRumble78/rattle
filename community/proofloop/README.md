@@ -1,0 +1,114 @@
+# proofloop: the kernel is the judge
+
+A proof loop for **local models**, with sealed specifications and receipts. A model writes a
+proof; AnTT's kernel accepts or refuses it; the model sees the kernel's exact words and tries
+again. Nothing the model says about its own work counts.
+
+It needs the `antt` binary, Python 3 (standard library only), and a local model behind an
+OpenAI-compatible endpoint: Ollama or LM Studio. No paid API is used or needed.
+
+```sh
+# 0. build the checker once (see ../mac/QUICKSTART.md)
+(cd antt && cargo build --release -p antt)
+
+# 1. the harness tests itself: no model needed
+python3 community/proofloop/selftest.py
+
+# 2. run a local model on every task
+ollama serve &                                   # or start LM Studio's server
+python3 community/proofloop/proofloop.py run all --model qwen2.5-coder:32b
+python3 community/proofloop/proofloop.py run all --model gemma3:27b \
+    --base-url http://localhost:1234/v1          # LM Studio
+
+# 3. anyone can recheck a receipt from scratch
+python3 community/proofloop/proofloop.py verify community/proofloop/receipts/*.json
+
+# 4. attack the specifications instead of the proofs
+python3 community/proofloop/vacuity.py scan
+python3 community/proofloop/vacuity.py attack clamp_weak --model qwen2.5-coder:32b
+```
+
+The model names above are examples; use whatever your server lists.
+
+## How a task is sealed
+
+```
+tasks/NAME/
+  task.json              name, settings, and the SHA-256 of every sealed file
+  prompt.md              the task in words
+  sealed/src/Spec.antt   the definitions and the statement:  abbrev pub Statement : Type 0
+  sealed/src/Check.antt  check : Statement ; check = solution
+  sealed/src/Lib.antt    the module list
+  reference/             one accepted solution, used only by the self-test
+  adversaries/           useless implementations, for vacuity.py
+```
+
+The model may write exactly one file, `src/Solution.antt`. Before **every** check the harness
+
+1. recomputes the hashes of the sealed files and stops if any differs from `task.json`;
+2. builds a fresh project in a temporary folder from the sealed files, the solution, and a
+   project file that it writes itself and that never lists an axiom;
+3. runs `antt check --no-cache src`, so nothing is taken on trust from a cache;
+4. hashes the sealed files in that folder again after the check.
+
+`Check.antt` pins the solution to the sealed `Statement`, so proving some easier statement of the
+solution's own is refused. A hole is refused because the check runs without `--allow-holes`.
+An axiom is refused because the project file names none.
+
+## Receipts
+
+Each run writes a JSON receipt: the seal digest, the hash of the `antt` binary and the source
+commit, the model and endpoint, every round's verdict and kernel output, the final solution and
+its hash, and a digest of the receipt itself. `proofloop.py verify` rebuilds the project and
+rechecks the solution on your machine; a receipt edited to claim success fails, with or without
+a recomputed digest. A receipt rechecked by a *different* `antt` build is worth more than one
+rechecked by the same build, and `verify` tells you which you did.
+
+## What an accepted receipt says, and what it does not
+
+It says: this build of AnTT, with no cache and no axioms, accepted this file as a proof of the
+sealed statement.
+
+It does not say:
+
+- that the statement means what its author intended. `rle_weak` and `clamp_weak` are here to
+  make the point: the kernel accepts an encoder that compresses nothing and a "clamp" that
+  returns 0, because their statements never ruled those out. `vacuity.py` exists to look for
+  this, and finding nothing proves nothing;
+- that AnTT is sound. Its kernel and elaborator are new; see
+  [the threat model](../../rattle/docs/THREAT_MODEL.md) and
+  [what "accepted" says](../../antt/docs/what-accepted-says.md);
+- that the model had not seen the answer. The reference solutions are in this repository, and
+  the easy tasks are textbook lemmas. Treat pass rates on these tasks as a smoke test of your
+  setup, not as a benchmark. A benchmark needs tasks written after the model's training cutoff
+  and kept out of public repositories until they are retired;
+- anything about a platform upstream does not vouch for. Upstream tested AnTT on x86-64 Linux.
+
+## The tasks
+
+| Task | Level | Statement |
+|---|---|---|
+| `add_comm` | 1 | native addition commutes |
+| `min_lower` | 1 | a minimum by a Boolean test is at most both arguments |
+| `len_append` | 2 | the length of an append is the sum of the lengths |
+| `map_len` | 2 | `map` keeps the length |
+| `sum_double` | 2 | summing doubled elements doubles the sum |
+| `clamp_exact` | 2 | give a function bounded by 10 that fixes inputs up to 10, with both proofs |
+| `rev_rev` | 3 | reversing twice is the identity (needs a lemma) |
+| `clamp_weak` | 2 | **deliberately weak**: bounded by 10, nothing else |
+| `rle_weak` | 3 | **deliberately weak**: an encoder whose output decodes back, with no clause about size |
+
+## Adding a task
+
+Copy a task folder, edit `sealed/src/Spec.antt` and `prompt.md`, write a `reference/Solution.antt`
+that the kernel accepts, then `proofloop.py seal tasks/NAME`. Do not name a task after a function
+its solutions are likely to define: the task's name is the library's name, and a declaration of
+the same name clashes with it. Commit `task.json` *before* you run any model on the task: the
+commit is your preregistration, and the seal digest in every later receipt points back to it.
+
+## Comparing models honestly
+
+- Fix the rounds, temperature and reference text before the run, and report all of them.
+- Report every task, including the ones nobody solved.
+- Run each model several times; one pass at temperature above zero is an anecdote.
+- Publish the receipts, not a table.

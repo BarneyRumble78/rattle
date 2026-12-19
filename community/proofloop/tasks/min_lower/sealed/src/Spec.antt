@@ -1,0 +1,10 @@
+-- SEALED. The statement of task `min_lower`. The solution cannot change this file.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.Bool use leb
+from std.Bool use cond
+
+unfoldable pub smaller : ℕ → ℕ → ℕ
+smaller a b = cond (leb a b) a b
+
+abbrev pub Statement : Type 0
+Statement = (a b : ℕ) → (smaller a b ≤ a) × (smaller a b ≤ b)

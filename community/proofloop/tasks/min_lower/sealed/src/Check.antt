@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from min_lower.Solution use solution
+from min_lower.Spec use Statement
+
+check : Statement
+check = solution

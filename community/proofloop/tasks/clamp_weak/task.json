@@ -1,0 +1,19 @@
+{
+  "name": "clamp_weak",
+  "title": "A function bounded by 10 (deliberately weak specification)",
+  "level": 2,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "known_weak": true,
+  "seal": {
+    "files": {
+      "src/Check.antt": "85a6c7fbc34fedf0dc72d564adbf2256f787690be493797ea77a06b8cbaed3e8",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "81ac6a5774679d21c5c014aed6c398add26a5475ac1826594e9891f93f752a05"
+    },
+    "digest": "a13a82001eda4022b2dd1990bd551e2c4c98ea601ef672742607e99ea7f03222",
+    "sealed_at": "2026-12-19T08:17:05Z"
+  }
+}

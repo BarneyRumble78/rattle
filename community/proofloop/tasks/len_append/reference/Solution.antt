@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from len_append.Spec use Statement, app, len
+
+lemma : (xs ys : List ℕ) → len (app xs ys) ≡ len xs + len ys
+unfolding len app
+lemma [] ys = omega
+lemma (x ∷ xs) ys = omega (lemma xs ys)
+
+pub solution : Statement
+solution = lemma

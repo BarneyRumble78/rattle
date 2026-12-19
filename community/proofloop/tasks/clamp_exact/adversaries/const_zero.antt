@@ -1,0 +1,10 @@
+-- useless-because: it returns 0 for every input, so it clamps nothing
+from Prim.Native.Nat use ℕ
+from clamp_exact.Spec use Statement
+
+zero_fn : ℕ → ℕ
+zero_fn n = 0
+
+pub solution : Statement
+unfolding zero_fn
+solution = (zero_fn, λ n. omega, λ n h. omega)

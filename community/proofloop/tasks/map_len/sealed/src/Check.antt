@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from map_len.Solution use solution
+from map_len.Spec use Statement
+
+check : Statement
+check = solution

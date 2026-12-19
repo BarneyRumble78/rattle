@@ -1,0 +1,19 @@
+{
+  "name": "rle_weak",
+  "title": "A run-length encoder that decodes back (deliberately weak specification)",
+  "level": 3,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "known_weak": true,
+  "seal": {
+    "files": {
+      "src/Check.antt": "e81e5f532371f6cabe96962af4e6c839567dbe540aae34189730448befaab260",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "9e72a9e3f2d55e7067767f5f80cbc0643be9c4df14c1899a4cbd54e920c46b70"
+    },
+    "digest": "92291c686e50696ba20286a97346554b6704242cd9c56b350b98914150f7d6c1",
+    "sealed_at": "2026-12-19T08:17:06Z"
+  }
+}

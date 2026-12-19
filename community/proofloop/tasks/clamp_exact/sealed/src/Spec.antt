@@ -1,0 +1,6 @@
+-- SEALED. The statement of task `clamp_exact`. The solution cannot change this file.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Path use ◌≡◌
+
+abbrev pub Statement : Type 0
+Statement = (f : ℕ → ℕ) × ((n : ℕ) → f n ≤ 10) × ((n : ℕ) → n ≤ 10 → f n ≡ n)

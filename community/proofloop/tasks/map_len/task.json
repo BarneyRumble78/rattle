@@ -1,0 +1,18 @@
+{
+  "name": "map_len",
+  "title": "Mapping a function over a list keeps its length",
+  "level": 2,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "seal": {
+    "files": {
+      "src/Check.antt": "6cef951f6fe66c9e592f8e95d535df14e4d4e6f9a417f9d0b5dd09d8dce410b6",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "529a9a01946049fb0e4f0013af8d6b5302f9073ba7b6972e4d1aa0ea5ce1928c"
+    },
+    "digest": "9e8e0a26d940ced59816bd90889d69535785efb65c14469d56b0f6f771958b05",
+    "sealed_at": "2026-12-19T08:14:25Z"
+  }
+}

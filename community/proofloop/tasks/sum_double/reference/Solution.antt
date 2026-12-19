@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌*◌
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from sum_double.Spec use Statement, double, map, sum
+
+lemma : (xs : List ℕ) → sum (map double xs) ≡ 2 * sum xs
+unfolding sum map double
+lemma [] = refl
+lemma (x ∷ xs) = omega (lemma xs)
+
+pub solution : Statement
+solution = lemma

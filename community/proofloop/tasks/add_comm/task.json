@@ -1,0 +1,18 @@
+{
+  "name": "add_comm",
+  "title": "Addition of native naturals commutes",
+  "level": 1,
+  "native_extensions": [
+    "nat"
+  ],
+  "step_limit": null,
+  "seal": {
+    "files": {
+      "src/Check.antt": "6589aa49c62f917cff6c4d35c3d333d0addc3905369b6b75357bccfa6938adfd",
+      "src/Lib.antt": "8e1486fb631727b35988cc70b5cb4b496c30de01175839811058d9208827af8d",
+      "src/Spec.antt": "34020f1ad35c7320121c5ae6e41b47e8eda45525608908f8e80bd12ab55296d8"
+    },
+    "digest": "56fe2e290c1f2499da6c79c0d38cbf86b0fa2d9397fc96f8e199553efe362a52",
+    "sealed_at": "2026-12-19T08:14:25Z"
+  }
+}

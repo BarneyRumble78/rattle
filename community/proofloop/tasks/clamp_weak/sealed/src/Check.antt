@@ -1,0 +1,6 @@
+-- SEALED. Accepts the solution only at the sealed statement.
+from clamp_weak.Solution use solution
+from clamp_weak.Spec use Statement
+
+check : Statement
+check = solution
