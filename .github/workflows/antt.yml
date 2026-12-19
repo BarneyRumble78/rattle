@@ -92,6 +92,10 @@ jobs:
         working-directory: .
         run: python3 community/contractlint/selftest.py
 
+      - name: Lean-to-AnTT companion checks
+        working-directory: community/lean-to-antt
+        run: ../../antt/target/release/antt check --no-cache src
+
       - name: Language server answers as an editor expects
         working-directory: .
         run: python3 community/editors/lsp_smoke.py --antt antt/target/release/antt

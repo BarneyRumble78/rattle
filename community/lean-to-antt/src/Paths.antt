@@ -1,0 +1,19 @@
+-- 8. Equality is a path type, `≡`. `rfl`, `Eq.symm`, `Eq.trans`, `congrArg` and `funext` are
+-- `refl`, `sym`, `∙`, `ap` and `fun_ext`. Function extensionality is a theorem, not an axiom.
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Nat use add_comm
+from std.Path use ap, fun_ext, ◌≡◌
+
+pub congr : (f : ℕ → ℕ) (a b : ℕ) → a ≡ b → f a ≡ f b
+congr f a b p = ap f p
+
+-- (a λ needs a known type: name the functions, or give `◌≡◌ {A = ℕ → ℕ}`)
+pub plus_one : ℕ → ℕ
+plus_one n = n + 1
+
+pub one_plus : ℕ → ℕ
+one_plus n = 1 + n
+
+pub swap_ext : plus_one ≡ one_plus
+unfolding plus_one one_plus
+swap_ext = fun_ext (λ n. add_comm n 1)

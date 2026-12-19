@@ -1,0 +1,14 @@
+-- 4. `structure` is `record`; `∃ x, P x` is the pair type `(x : A) × P x`, whose parts are .0 .1;
+-- `⟨a, h⟩` is `(a, h)`. A Σ type is flat: `(x : A) × P x × Q x` has three parts .0 .1 .2.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, ◌≤◌
+
+pub record Span : Type 0 where
+  lo : ℕ
+  hi : ℕ
+  ordered : lo ≤ hi
+
+pub widen : Span → Span
+widen s = record s { hi = s.hi + 1; ordered = omega s.ordered }
+
+pub between : (a b : ℕ) → a + 2 ≤ b → (m : ℕ) × (a < m) × (m < b)
+between a b h = (a + 1, omega, omega)

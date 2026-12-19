@@ -1,0 +1,25 @@
+-- 6. `match` is clauses or `elim e [ p ↦ a | q ↦ b ]`. Constructors are lower case: `none`, `some`.
+--
+-- THE TRAP, which Lean shares and which Rattle's threat model lists for contracts: a name in a
+-- pattern that is not a constructor in scope BINDS A NEW VARIABLE and matches anything.
+-- `is_limit` below reads as "is it some LIMIT?" and is true of every `some`.
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool, false, true
+from std.Option use Option, none, some
+from std.Path use refl, ◌≡◌
+
+pub get_or : ℕ → Option ℕ → ℕ
+get_or d none = d
+get_or d (some x) = x
+
+pub LIMIT : ℕ
+LIMIT = 10
+
+pub is_limit : Option ℕ → Bool
+is_limit none = false
+is_limit (some LIMIT) = true
+
+-- the kernel agrees: `some 3` "is the limit"
+pub surprise : is_limit (some 3) ≡ true
+unfolding is_limit
+surprise = refl

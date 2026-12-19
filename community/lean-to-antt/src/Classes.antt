@@ -1,0 +1,22 @@
+-- 5. A type class is a record, and an instance argument is written ⦃m : Monoid A⦄
+-- (Lean's [Monoid A]). An instance is declared with `instance abbrev`.
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Nat use add_assoc, add-zero, zero-add
+from std.Path use ◌≡◌
+
+pub record Monoid (A : Type 0) : Type 0 where
+  op : A → A → A
+  unit : A
+  assoc : (a b c : A) → op (op a b) c ≡ op a (op b c)
+  left : (a : A) → op unit a ≡ a
+  right : (a : A) → op a unit ≡ a
+
+instance abbrev pub nat_add : Monoid ℕ
+nat_add = record { op = λ a b. a + b; unit = 0; assoc = add_assoc; left = zero-add; right = add-zero }
+
+pub twice : {A : Type 0} ⦃m : Monoid A⦄ → A → A
+twice ⦃m⦄ a = m.op a a
+
+pub twice_unit : {A : Type 0} ⦃m : Monoid A⦄ → twice m.unit ≡ m.unit
+unfolding twice
+twice_unit ⦃m⦄ = m.left m.unit

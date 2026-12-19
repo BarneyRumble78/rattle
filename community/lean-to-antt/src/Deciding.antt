@@ -1,0 +1,12 @@
+-- 7. `if a ≤ b then x else y` with a Boolean test is `cond (leb a b) x y`. `decide` has no
+-- counterpart; `grind_qf` and `grind` reason through such branches.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.Bool use leb
+from std.Bool use cond
+
+pub smaller : ℕ → ℕ → ℕ
+smaller a b = cond (leb a b) a b
+
+pub smaller_le : (a b : ℕ) → (smaller a b ≤ a) × (smaller a b ≤ b)
+unfolding smaller
+smaller_le a b = grind

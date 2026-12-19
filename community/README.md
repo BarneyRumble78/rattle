@@ -12,6 +12,7 @@ fork is the macOS cache fix, which is upstream PR #83 by kimjooyoon, cherry-pick
 |---|---|---|
 | [`mac/QUICKSTART.md`](mac/QUICKSTART.md) | Getting AnTT running natively on Apple Silicon, and what cannot run there | a Mac |
 | [`mac/doctor.sh`](mac/doctor.sh) | Read-only readiness check for macOS and Linux | bash |
+| [`lean-to-antt/`](lean-to-antt/README.md) | Nine Lean 4 habits next to the AnTT that does the same; every AnTT example checked in CI | AnTT |
 | [`GLOSSARY.md`](GLOSSARY.md) | The words the READMEs assume you know | nothing |
 | [`INDEX.md`](INDEX.md) | Triage of upstream issues, PRs and known holes | nothing |
 | [`proofloop/`](proofloop/README.md) | Kernel-as-judge proof loop for local models: sealed specs, receipts, a vacuity tool, repeated runs with paired comparisons, and error-to-fix traces | AnTT, Python 3, a local model |

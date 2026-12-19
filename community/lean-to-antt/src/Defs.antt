@@ -1,0 +1,19 @@
+-- 1. Definitions are shut. In Lean `double 3 = 6` holds by `rfl` with no further ado.
+-- In AnTT a definition does not compute for its users until an `unfolding` line opens it.
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+pub double : ℕ → ℕ
+double n = n + n
+
+-- refused without the `unfolding` line: "`double` does not unfold here"
+pub double_three : double 3 ≡ 6
+unfolding double
+double_three = refl
+
+-- `abbrev` unfolds everywhere, like Lean's `abbrev` or a reducible definition
+abbrev pub triple : ℕ → ℕ
+triple n = n + n + n
+
+pub triple_two : triple 2 ≡ 6
+triple_two = refl

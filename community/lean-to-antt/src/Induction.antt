@@ -1,0 +1,18 @@
+-- 2. Induction is recursion. Lean's `induction xs with | nil => … | cons x xs ih => …` is a
+-- function by clauses, and the induction hypothesis is the recursive call, passed to a tactic.
+from Prim.Native.Nat use suc, ℕ, ◌+◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+pub len : List ℕ → ℕ
+len [] = 0
+len (x ∷ xs) = suc (len xs)
+
+pub app : List ℕ → List ℕ → List ℕ
+app [] ys = ys
+app (x ∷ xs) ys = x ∷ app xs ys
+
+pub len_app : (xs ys : List ℕ) → len (app xs ys) ≡ len xs + len ys
+unfolding len app
+len_app [] ys = omega
+len_app (x ∷ xs) ys = omega (len_app xs ys)

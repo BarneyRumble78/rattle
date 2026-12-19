@@ -1,0 +1,18 @@
+-- 3. Tactics are terms. `by rw [h]` is `rw h refl`; `by simp [a, b]` is `simp (a, b)`;
+-- `by omega` is `omega`. Each stands where a proof is expected, and there is no goal state.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.Nat use add_comm
+from std.Path use refl, sym, ◌∙◌, ◌≡◌
+
+pub by_rw : (a b c : ℕ) → a ≡ b → a + c ≡ b + c
+by_rw a b c p = rw p refl
+
+-- Lean: `(h₁.trans h₂).symm`; AnTT: `sym (p ∙ q)`
+pub chain : (a b c : ℕ) → a ≡ b → b ≡ c → c ≡ a
+chain a b c p q = sym (p ∙ q)
+
+pub by_lemma : (a b : ℕ) → a + b ≡ b + a
+by_lemma a b = add_comm a b
+
+pub by_omega : (a b : ℕ) → a ≤ b → a ≤ b + 1
+by_omega a b h = omega

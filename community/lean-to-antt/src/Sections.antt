@@ -1,0 +1,13 @@
+-- 9. Lean's `section` with `variable (f : A → A)` is an anonymous module with parameters.
+-- Each name declared inside takes them as arguments outside.
+from Prim.Native.Nat use suc, zero, ℕ
+from std.Path use refl, ◌≡◌
+
+mod _ {A : Type 0} (f : A → A) where
+  pub iterate : ℕ → A → A
+  iterate zero a = a
+  iterate (suc n) a = f (iterate n a)
+
+  pub iterate_one : (a : A) → iterate 1 a ≡ f a
+  unfolding iterate
+  iterate_one a = refl
