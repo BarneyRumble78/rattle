@@ -105,7 +105,7 @@ def cmd_attack(args) -> int:
         skill = re.sub(r"\A---\n.*?\n---\n", "", sp.read_text(), flags=re.S)
     found = 0
     for task in pl.find_tasks(args.task):
-        if args.model.startswith("mock:"):
+        if re.match(r"mock(=[^:]*)?:", args.model):
             model = pl.ScriptedModel(args.model)
         else:
             model = pl.ChatModel(args.model, args.base_url, args.api_key, args.temperature, args.model_timeout)

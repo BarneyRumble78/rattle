@@ -157,6 +157,24 @@ def main() -> int:
            any(t.meta.get("known_weak") for t in tasks)
            and any((t.dir / "adversaries").is_dir() and not t.meta.get("known_weak") for t in tasks))
 
+    # the benchmark's arithmetic
+    import bench
+    lo, hi = bench.wilson(8, 10)
+    expect("Wilson interval of 8/10 is about 49% to 94%", abs(lo - 0.490) < 0.005 and abs(hi - 0.943) < 0.005)
+    expect("Wilson interval of 0/0 is everything", bench.wilson(0, 0) == (0.0, 1.0))
+    a = {f"t{i}": [(True, 1, True)] * 2 for i in range(10)}
+    b = {f"t{i}": [(i < 3, 2, False)] * 2 for i in range(10)}
+    cmp = bench.paired_bootstrap(a, b, 2000, 1)
+    expect("paired bootstrap: 10/10 against 3/10 differs by 70% and excludes zero",
+           abs(cmp["difference"] - 0.7) < 1e-9 and cmp["excludes_zero"] and cmp["a_wins"] == 7 and cmp["ties"] == 3)
+    same = bench.paired_bootstrap(a, a, 2000, 1)
+    expect("paired bootstrap of a model against itself includes zero",
+           same["difference"] == 0 and not same["excludes_zero"])
+    expect("the bootstrap is repeatable from its seed", bench.paired_bootstrap(a, b, 500, 7) == bench.paired_bootstrap(a, b, 500, 7))
+    r0 = pl.run_task(tasks[0], judge, Fixed("?", (tasks[0].dir / "reference" / "Solution.antt").read_text()), 3, 600, "", log=quiet)
+    expect("each round of a receipt keeps its text, for traces",
+           all("solution" in h for h in r0["history"]) and r0["history"][0]["verdict"] != "accepted")
+
     # the reply parser
     expect("the last fenced block of a reply is the solution",
            pl.extract_solution("thinking\n```antt\nA\n```\nno wait\n```antt\nB\n```\n") == "B\n")

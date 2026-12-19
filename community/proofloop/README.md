@@ -106,6 +106,49 @@ its solutions are likely to define: the task's name is the library's name, and a
 the same name clashes with it. Commit `task.json` *before* you run any model on the task: the
 commit is your preregistration, and the seal digest in every later receipt points back to it.
 
+## Repeated runs, comparisons and traces: `bench.py`
+
+```sh
+# five independent runs of every task, per model; every receipt is kept
+python3 community/proofloop/bench.py run all --model qwen2.5-coder:32b --repeats 5 --out runs/qwen
+python3 community/proofloop/bench.py run all --model gemma3:27b        --repeats 5 --out runs/gemma
+
+# pass rates with intervals, a per-task table, and a paired comparison
+python3 community/proofloop/bench.py summarize runs/qwen runs/gemma --compare qwen2.5-coder:32b gemma3:27b
+
+# (refused file, kernel output, next file) as JSON lines, for studying or fine-tuning repairs
+python3 community/proofloop/bench.py traces runs/qwen runs/gemma --out traces.jsonl
+```
+
+`summarize` reads receipts only. It leaves out any receipt whose digest does not match, leaves
+the deliberately weak tasks out of scores, and warns when the models were not run under the same
+rounds, temperature and reference text, when a task appears under two seals, or when different
+`antt` binaries judged. How to read its numbers:
+
+- The 95% interval on a pass rate is a Wilson interval over runs. Runs of one task are not
+  independent of each other, so it is narrower than the truth.
+- `--compare A B` resamples **tasks**, not runs, and reports the difference in mean per-task
+  pass rate with a bootstrap interval. With fewer than about 20 tasks it is a hint, and the tool
+  says so.
+- In `traces`, only the lines with `"fixed": true` show a repair that the kernel accepted. The
+  rest show a next attempt that was refused too.
+
+### Private task sets (the start of a benchmark)
+
+The tasks in this repository are public, so a model may have seen them. For numbers that mean
+something, write new tasks, keep them out of every public repository, and bind yourself to them
+before any run:
+
+```sh
+export PROOFLOOP_TASKS=/path/to/private/tasks
+python3 community/proofloop/bench.py commit > commitment.json    # publish this first
+python3 community/proofloop/bench.py run all --model … --out runs/…
+```
+
+`commitment.json` holds only seal digests. Every receipt carries the digest of the task it was
+run on, so when the tasks are retired and published, anyone can check that they are the ones
+committed to and recheck every receipt with `proofloop.py verify`.
+
 ## Comparing models honestly
 
 - Fix the rounds, temperature and reference text before the run, and report all of them.

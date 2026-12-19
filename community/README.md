@@ -14,7 +14,7 @@ fork is the macOS cache fix, which is upstream PR #83 by kimjooyoon, cherry-pick
 | [`mac/doctor.sh`](mac/doctor.sh) | Read-only readiness check for macOS and Linux | bash |
 | [`GLOSSARY.md`](GLOSSARY.md) | The words the READMEs assume you know | nothing |
 | [`INDEX.md`](INDEX.md) | Triage of upstream issues, PRs and known holes | nothing |
-| [`proofloop/`](proofloop/README.md) | Kernel-as-judge proof loop for local models, with sealed specs and receipts | AnTT, Python 3, a local model |
+| [`proofloop/`](proofloop/README.md) | Kernel-as-judge proof loop for local models: sealed specs, receipts, a vacuity tool, repeated runs with paired comparisons, and error-to-fix traces | AnTT, Python 3, a local model |
 | [`contractlint/`](contractlint/README.md) | Text linter for Rattle contract clauses that may say less than they read | Python 3 |
 | [`../.github/workflows/antt.yml`](../.github/workflows/antt.yml) | CI that builds and tests AnTT on Linux x86-64 and macOS arm64 and publishes binaries with hashes | GitHub Actions |
 

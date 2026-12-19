@@ -36,7 +36,8 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-TASKS = HERE / "tasks"
+# (private, sealed task sets live outside the repository: point PROOFLOOP_TASKS at their folder)
+TASKS = pathlib.Path(os.environ["PROOFLOOP_TASKS"]).resolve() if os.environ.get("PROOFLOOP_TASKS") else HERE / "tasks"
 RECEIPT_FORMAT = 1
 
 # What the model may write, and the sealed files every task must have.
@@ -290,15 +291,19 @@ class ChatModel:
 
 
 class ScriptedModel:
-    """Replies from files, in order: for tests and for replaying a transcript. `mock:a.antt,b.antt`."""
+    """Replies from files, in order: for tests and for replaying a transcript.
+    `mock:a.antt,b.antt`, or `mock=LABEL:a.antt,b.antt`."""
 
     def __init__(self, spec: str):
         self.name = spec
-        self.files = [pathlib.Path(p) for p in spec.split(":", 1)[1].split(",") if p]
+        head, files = spec.split(":", 1)
+        # `mock=LABEL:…` gives the scripted model a name of its own in receipts
+        self.label = head.split("=", 1)[1] if "=" in head else "mock"
+        self.files = [pathlib.Path(p) for p in files.split(",") if p]
         self.at = 0
 
     def describe(self) -> dict:
-        return {"model": "mock", "endpoint": "", "temperature": 0,
+        return {"model": self.label, "endpoint": "", "temperature": 0,
                 "files": [p.name for p in self.files]}
 
     def reply(self, messages: list[dict]) -> str:
@@ -347,6 +352,7 @@ def run_task(task: Task, judge: Judge, model, rounds: int, check_timeout: int, s
             result = judge.check(task, sealed_now, solution, check_timeout)
         history.append({
             "round": n,
+            "solution": solution,
             "solution_sha256": sha256_bytes(solution.encode()),
             "verdict": result["verdict"],
             "exit_status": result["exit_status"],
@@ -410,7 +416,7 @@ def cmd_run(args) -> int:
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     passed = total = 0
     for task in find_tasks(args.task):
-        if args.model.startswith("mock:"):
+        if re.match(r"mock(=[^:]*)?:", args.model):
             model = ScriptedModel(args.model)
         else:
             model = ChatModel(args.model, args.base_url, args.api_key, args.temperature, args.model_timeout)
