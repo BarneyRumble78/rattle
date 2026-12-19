@@ -28,7 +28,7 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -36,7 +36,7 @@ jobs:
           - name: linux-x86_64
             os: ubuntu-24.04
           - name: macos-arm64
-            os: macos-14
+            os: macos-latest   # Apple Silicon
     defaults:
       run:
         working-directory: antt
@@ -58,20 +58,23 @@ jobs:
       - name: Build antt and antt-core
         run: cargo build --release -p antt -p antt-core
 
-      - name: Fixture gate
-        run: cargo test --release -p antt --test fixture_gate
+      # Plain `cargo test`, not --release: two of the gate's tests refuse to run without debug
+      # assertions, under which the kernel checks again what it derives for a data declaration.
+      - name: Fixture gate (with debug assertions)
+        run: cargo test -p antt --test fixture_gate
 
       - name: Build-id tests (the cache identifies this binary)
         run: |
-          cargo test --release -p antt-elab --lib header_tests
-          cargo test --release -p antt --test report a_report_names_its_build
+          cargo test -p antt-elab --lib header_tests
+          cargo test -p antt --test report a_report_names_its_build
 
-      - name: Cache is on (second check of the primer is served from the cache)
+      - name: Cache is on (the binary identifies its own build)
         run: |
           export ANTT_CACHE_DIR="$RUNNER_TEMP/antt-cache"
           cd docs/primer
-          ../../target/release/antt check src 2>&1 | tee "$RUNNER_TEMP/first.log"
-          ../../target/release/antt check src 2>&1 | tee "$RUNNER_TEMP/second.log"
+          # (the primer's Holes.antt has holes on purpose, so check a module that is whole)
+          ../../target/release/antt check src/Snippets.antt 2>&1 | tee "$RUNNER_TEMP/first.log"
+          ../../target/release/antt check src/Snippets.antt 2>&1 | tee "$RUNNER_TEMP/second.log"
           if grep -q "cannot tell which build" "$RUNNER_TEMP/first.log"; then
             echo "::error::antt cannot identify its own build, so the cache is off"
             exit 1

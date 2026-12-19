@@ -17,18 +17,22 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 git clone --depth 1 https://github.com/BarneyRumble78/rattle.git
 cd rattle/antt
 cargo build --release -p antt -p antt-core
-cargo test --release -p antt --test fixture_gate
+cargo test -p antt --test fixture_gate       # a second, debug build; expect 11 of 11
 export PATH="$PWD/target/release:$PATH"
 ```
 
-The pinned nightly toolchain is fetched by cargo from `rust-toolchain.toml`. Copy folders such
+Run the gate with plain `cargo test`, not `--release`: two of its tests refuse to run without
+debug assertions. The pinned nightly toolchain is fetched by cargo from `rust-toolchain.toml`. Copy folders such
 as `lib/` with `cp -rL`, because some files are symlinks into `third_party/`.
 
-Then check the primer's project:
+Then check a module of the primer's project:
 
 ```sh
-cd docs/primer && antt check src
+cd docs/primer && antt check src/Snippets.antt     # exit status 0: accepted
 ```
+
+(`antt check src` on the whole primer ends with status 1 on purpose: `Holes.antt` is there to
+show what holes look like.)
 
 Start reading at [`antt/docs/primer.md`](../../antt/docs/primer.md).
 
