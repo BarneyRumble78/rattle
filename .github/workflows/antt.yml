@@ -98,7 +98,9 @@ jobs:
 
       - name: Short skill's examples check
         working-directory: .
-        run: python3 community/proofloop/skills/check_skill.py --antt antt/target/release/antt
+        run: |
+          python3 community/proofloop/skills/check_skill.py --antt antt/target/release/antt
+          python3 community/proofloop/skills/check_skill.py --antt antt/target/release/antt community/learn/*.md
 
       - name: Lean-to-AnTT companion checks
         working-directory: community/lean-to-antt
