@@ -1,0 +1,94 @@
+// Clauses that say less than they read, after rattle/docs/THREAT_MODEL_DETAILS.md, "Contracts that
+// mislead". Not compiled: the linter reads text. Each line that must be flagged ends with //~ RULE.
+
+const LIMIT: u32 = 10;
+
+pub fn capped(n: u32) -> Option<u32>
+    ensures { elim result [ Some LIMIT ↦ ⊤ | None ↦ ⊥ ] }                       //~ CL001
+{
+    Some(LIMIT)
+}
+
+pub fn warm(hue: &Hue) -> Option<&Hue>
+    ensures { elim result [ Some Hue::Warm ↦ ⊤ | None ↦ ⊥ ] }                   //~ CL002
+{
+    Some(hue)
+}
+
+pub fn one() -> Option<u8>
+    ensures { elim result [ Some 1u8 ↦ ⊤ | None ↦ ⊥ ] }                         //~ CL003
+{
+    Some(1)
+}
+
+pub fn minus() -> Option<i8>
+    ensures { elim result [ Some -1 ↦ ⊤ | None ↦ ⊥ ] }                          //~ CL003
+{
+    Some(-1)
+}
+
+pub fn letter() -> Option<char>
+    ensures { elim result [ Some 'a' ↦ ⊤ | None ↦ ⊥ ] }                         //~ CL003
+{
+    Some('a')
+}
+
+pub fn single(items: &Vec<u8>) -> bool
+    ensures { elim items.now [ x∷[] ↦ result ≡ true | _ ↦ ⊤ ] }                 //~ CL004
+{
+    items.len() == 1
+}
+
+pub fn pair() -> (Hue, u8)
+    ensures { let (Hue::Warm , n) = result in n ≡ 1 }                           //~ CL002
+{
+    (Hue::Warm, 1)
+}
+
+pub fn same(wanted: u8, got: Option<u8>) -> bool
+    ensures { elim got [ Some wanted ↦ result ≡ true | None ↦ result ≡ false ] } //~ CL005
+{
+    got.is_some()
+}
+
+pub fn shadow(n: u32) -> u32
+    ensures { (n : ℕ) → result ≡ n }                                             //~ CL006
+{
+    n
+}
+
+pub fn lambda(n: u32) -> u32
+    ensures { specs.All (λ n. n ≤ result) }                                      //~ CL006
+{
+    n
+}
+
+pub fn commented(n: u32) -> u32
+    ensures { result ≡ n -- × (result < 10) }                                    //~ CL007
+{
+    n
+}
+
+pub fn drained(queue: &mut Vec<u8>)
+    requires { length queue.new ≡ 0 }                                            //~ CL008
+{
+    queue.clear()
+}
+
+pub fn tallied() -> u32
+    ensures { (it : types.Tally) × (result ≡ it.total) }                         //~ CL009
+{
+    0
+}
+
+pub fn pick(a: Cell<u8>, b: Cell<u8>) -> Cell<u8>
+    ensures { result ≡ a }                                                       //~ CL010
+{
+    b
+}
+
+pub fn flag(a: &AtomicBool, b: &AtomicBool) -> bool
+    ensures { (a.now ≡ b.now) → result ≡ true }                                  //~ CL010
+{
+    true
+}

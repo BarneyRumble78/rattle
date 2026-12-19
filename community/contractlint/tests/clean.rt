@@ -1,0 +1,44 @@
+// Clauses that the linter must NOT flag at warning level.
+
+pub fn at(&self, index: usize) -> &T
+    requires { index < length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &*self.buffer.as_ptr().add(index) }
+}
+
+pub fn first(items: &Vec<u8>) -> Option<u8>
+    ensures { elim result [ Some byte ↦ length items.now ≠ 0 | None ↦ length items.now ≡ 0 ] }
+{
+    items.first().copied()
+}
+
+pub fn capped(n: u32) -> Option<u32>
+    ensures { result ≡ Some types.LIMIT }
+{
+    Some(LIMIT)
+}
+
+pub fn locked(mutex: &Mutex<u8>)
+    requires { mutex.now ≡ None }
+{
+}
+
+pub fn push(&mut self, value: u8)
+    ensures { self.new ≡ self.old ++ [ value ] }
+{
+    // a Rust comment with -- in it is not a clause
+    self.items.push(value) // -- nor is this
+}
+
+pub fn note(text: &str) -> usize
+    ensures { result ≡ specs.count "--" text }
+{
+    0
+}
+
+pub fn typed(n: u32) -> u32
+    ensures { let twice : ℕ = n + n in result ≤ twice }
+{
+    n
+}

@@ -88,6 +88,10 @@ jobs:
         working-directory: .
         run: python3 community/proofloop/selftest.py --antt antt/target/release/antt
 
+      - name: Contract linter self-test
+        working-directory: .
+        run: python3 community/contractlint/selftest.py
+
       - name: Package
         run: |
           mkdir -p "$RUNNER_TEMP/dist"
