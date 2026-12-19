@@ -66,7 +66,7 @@ jobs:
       - name: Build-id tests (the cache identifies this binary)
         run: |
           cargo test -p antt-elab --lib header_tests
-          cargo test -p antt --test report a_report_names_its_build
+          cargo test -p antt --test antt_report a_report_names_its_build
 
       - name: Cache is on (the binary identifies its own build)
         run: |
