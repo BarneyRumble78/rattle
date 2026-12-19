@@ -97,6 +97,25 @@ Not verified by this fork. Listed so that people can find each other.
 | rattle.wiki | #44 | Community documentation site |
 | Lockfile-first package manager | #56 comments | In progress |
 
+## Later the same day
+
+The tracker moves fast: a few hours after the snapshot above there were 111 open PRs over five
+pages. Only one further page was read, so the tables above are not complete. From that page:
+
+| # | Title | Kind |
+|---|---|---|
+| 185 | docs: add a Community section linking the ecosystem repos | PR |
+| 177 | antt: add regression fixtures for open soundness-record rows | PR |
+| 176 | docs: fix factual inaccuracies in README, reference and model docs | PR |
+| 175 | antt-native: make `ScalarLiterals::reduce` fallible and validate payloads | PR |
+| 204 | fix(tree-sitter): support `pub instances S = (...)` declarations | PR |
+| 205 | fix(parser): disambiguate `impl <T as Trait>::Assoc` from generics | PR |
+| 189, 190, 200, 201 | antt: `grind` refusals and literals | PRs |
+| 178, 179, 196 | antt: new library lemmas and eliminators | PRs |
+| 191, 202, 203, 209 | antt-facade fixes | PRs |
+| 180, 183, 184 | x86-run fixes | PRs |
+| 182, 210 | antt CLI: `fmt` keeps a file's owner and links; `antt interface` output | PRs |
+
 ## How to update this file
 
 Re-read the three pages of open issues and both pages of open PRs, change the snapshot date, and
