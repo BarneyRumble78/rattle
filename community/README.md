@@ -17,6 +17,7 @@ fork is the macOS cache fix, which is upstream PR #83 by kimjooyoon, cherry-pick
 | [`INDEX.md`](INDEX.md) | Triage of upstream issues, PRs and known holes | nothing |
 | [`proofloop/`](proofloop/README.md) | Kernel-as-judge proof loop for local models: sealed specs, receipts, a vacuity tool, repeated runs with paired comparisons, and error-to-fix traces | AnTT, Python 3, a local model |
 | [`contractlint/`](contractlint/README.md) | Text linter for Rattle contract clauses that may say less than they read | Python 3 |
+| [`claims/`](claims/README.md) | The claim (`main`'s contract and the crate's marks) of each of upstream's 134 example programs on one page | Python 3 |
 | [`mathlib-explorer/`](mathlib-explorer/README.md) | Static, searchable website of the Mathlib translation: names, import lines, statements, source links | Python 3 |
 | [`editors/`](editors/README.md) | VS Code extension (upstream's grammar plus `antt lsp`), Neovim and Helix settings, and a language-server smoke test | AnTT, Node for packaging |
 | [`../.github/workflows/antt.yml`](../.github/workflows/antt.yml) | CI that builds and tests AnTT on Linux x86-64 and macOS arm64 and publishes binaries with hashes | GitHub Actions |

@@ -92,6 +92,10 @@ jobs:
         working-directory: .
         run: python3 community/contractlint/selftest.py
 
+      - name: Claims page is up to date
+        working-directory: .
+        run: python3 community/claims/build.py --check
+
       - name: Short skill's examples check
         working-directory: .
         run: python3 community/proofloop/skills/check_skill.py --antt antt/target/release/antt
