@@ -1,0 +1,7 @@
+test/**
+scripts/**
+.gitignore
+**/*.vsix
+node_modules/@vscode/vsce/**
+node_modules/vscode-textmate/**
+node_modules/vscode-oniguruma/**

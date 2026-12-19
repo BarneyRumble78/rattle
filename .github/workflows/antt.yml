@@ -92,6 +92,10 @@ jobs:
         working-directory: .
         run: python3 community/contractlint/selftest.py
 
+      - name: Language server answers as an editor expects
+        working-directory: .
+        run: python3 community/editors/lsp_smoke.py --antt antt/target/release/antt
+
       - name: Package
         run: |
           mkdir -p "$RUNNER_TEMP/dist"
@@ -100,6 +104,16 @@ jobs:
           cd "$RUNNER_TEMP/dist"
           shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256"
           cat "$name.tar.gz.sha256"
+
+      - name: VS Code extension (grammar test, then package)
+        if: matrix.name == 'linux-x86_64'
+        working-directory: community/editors/vscode
+        run: |
+          npm ci --silent
+          npm test
+          npm run package
+          cp antt-community.vsix "$RUNNER_TEMP/dist/"
+          cd "$RUNNER_TEMP/dist" && shasum -a 256 antt-community.vsix > antt-community.vsix.sha256
 
       - uses: actions/upload-artifact@v4
         with:

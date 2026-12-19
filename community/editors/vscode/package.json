@@ -1,0 +1,82 @@
+{
+  "name": "antt-community",
+  "displayName": "AnTT (community)",
+  "description": "Unofficial: syntax colours and the AnTT language server (antt lsp) for .antt files.",
+  "version": "0.1.0",
+  "publisher": "rattle-community",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BarneyRumble78/rattle"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "AnTT",
+      "properties": {
+        "antt.path": {
+          "type": "string",
+          "default": "antt",
+          "description": "The antt executable: a path, or a name found on PATH. Build it with `cargo build --release -p antt` in AnTT's folder."
+        },
+        "antt.server.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start `antt lsp` for diagnostics, hover, go to definition and goals. Off: colours only."
+        },
+        "antt.server.extraEnv": {
+          "type": "object",
+          "default": {},
+          "description": "Environment variables for the server, such as ANTT_CACHE_DIR."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "antt.restartServer",
+        "title": "AnTT: Restart the language server"
+      }
+    ]
+  },
+  "scripts": {
+    "prepare-grammar": "node scripts/copy-grammar.js",
+    "package": "node scripts/copy-grammar.js && vsce package --out antt-community.vsix",
+    "test": "node scripts/copy-grammar.js && node test/grammar.test.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.1.0"
+  }
+}
