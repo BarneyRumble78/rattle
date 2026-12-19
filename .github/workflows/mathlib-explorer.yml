@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Builds the Mathlib-in-AnTT explorer (community/mathlib-explorer) on every change to it, and
+# deploys it to GitHub Pages from main. Deploying needs Pages turned on for this repository with
+# "GitHub Actions" as its source (Settings, Pages); until then the deploy job fails and the build
+# job still checks that the site builds.
+name: mathlib-explorer
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['community/mathlib-explorer/**', 'antt/mathlib/names/**', 'antt/mathlib/tools/find.py',
+            '.github/workflows/mathlib-explorer.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mathlib-explorer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the site
+        run: python3 community/mathlib-explorer/build.py --out site
+      - name: Check the site in a browser
+        run: |
+          npm install --no-save --silent playwright@1
+          npx playwright install --with-deps chromium
+          python3 -m http.server -d site 8766 >/dev/null 2>&1 &
+          sleep 1
+          node community/mathlib-explorer/smoke.js http://localhost:8766/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
