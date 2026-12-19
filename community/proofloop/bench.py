@@ -48,7 +48,7 @@ def cmd_run(args) -> int:
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     tasks = pl.find_tasks(args.task)
-    settings = {"model": args.model, "endpoint": args.base_url, "temperature": args.temperature,
+    settings = {"model": args.model, "label": args.label, "endpoint": args.base_url, "temperature": args.temperature,
                 "rounds": args.rounds, "repeats": args.repeats, "skill_sha256": pl.sha256_bytes(skill.encode()),
                 "tasks": {t.name: t.check_seal()[1] for t in tasks}, "judge": judge.identity(),
                 "started_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -62,6 +62,10 @@ def cmd_run(args) -> int:
             print(f"{task.name}  run {rep}/{args.repeats}")
             receipt = pl.run_task(task, judge, model, args.rounds, args.check_timeout, skill)
             receipt["repeat"] = rep
+            if args.label:
+                # the label is what summaries group by; the model's own name is kept beside it
+                receipt["model"]["served_as"] = receipt["model"]["model"]
+                receipt["model"]["model"] = args.label
             receipt["skill_sha256"] = settings["skill_sha256"]
             receipt["receipt_sha256"] = pl.receipt_digest(receipt)
             (out / f"{task.name}.{rep:02d}.json").write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
@@ -307,6 +311,7 @@ def main(argv=None) -> int:
     r.add_argument("--skill")
     r.add_argument("--no-skill", action="store_true")
     r.add_argument("--out", required=True)
+    r.add_argument("--label", help="the name summaries give these runs, to compare one model under two settings")
     r.add_argument("--antt")
     r.add_argument("--antt-root")
     r.add_argument("--check-timeout", type=int, default=600)
