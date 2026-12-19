@@ -44,7 +44,7 @@ mem_gib=$((mem_bytes / 1073741824))
 row info "cores" "$cores"
 if   [ "$mem_gib" -ge 12 ]; then row ok   "memory" "${mem_gib} GiB (the AnTT build needs about 9 GiB)"
 elif [ "$mem_gib" -ge 9 ];  then row warn "memory" "${mem_gib} GiB: the AnTT build needs about 9 GiB; close other programs or build with -j2"
-else                             row bad  "memory" "${mem_gib} GiB: below the ~9 GiB that the AnTT build needs"
+else                             row warn "memory" "${mem_gib} GiB: upstream says the AnTT build needs about 9 GiB. A 7 GiB machine has built it (this fork's CI), so try with -j2 and expect it to be slow"
 fi
 free_kb="$(df -Pk "$ROOT" | awk 'NR==2 {print $4}')"
 free_gib=$((free_kb / 1048576))
