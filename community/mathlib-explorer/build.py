@@ -28,6 +28,8 @@ import pathlib
 import shutil
 import subprocess
 import sys
+
+sys.dont_write_bytecode = True  # (no __pycache__ beside find.py, in upstream's folder)
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -182,7 +184,7 @@ def main(argv=None) -> int:
             "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (out / "data" / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     for f in ("index.html", "app.js", "style.css"):
-        shutil.copyfile(HERE / "site" / f, out / f)
+        shutil.copyfile(HERE / "web" / f, out / f)
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"wrote {out}: {len(names)} names, {placed} with a statement, {missing} without, "
           f"{len(modules)} modules, {size / 1e6:.0f} MB, in {time.time() - started:.0f} s")

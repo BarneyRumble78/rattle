@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib in AnTT: explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mathlib in AnTT</h1>
+  <p class="sub">Search the AnTT translation of Lean's Mathlib by Lean's name or by this library's.
+    Unofficial; built from <a href="https://github.com/anthropics/rattle">anthropics/rattle</a>'s
+    <code>antt/mathlib</code>.</p>
+  <form id="form" role="search" autocomplete="off">
+    <label class="visually-hidden" for="q">Name</label>
+    <input id="q" type="search" placeholder="Finset.card_union_le, add_comm, ℝ≥0∞ …" autofocus>
+    <label class="visually-hidden" for="m">Module prefix</label>
+    <input id="m" type="search" placeholder="module prefix, e.g. mathlib.Topology">
+  </form>
+  <p id="status" aria-live="polite">Loading the index…</p>
+</header>
+<main>
+  <ol id="results"></ol>
+</main>
+<footer>
+  <p>A statement here is the <em>text</em> of the translation, read by <code>antt/mathlib/tools/find.py</code>'s
+    tables; nothing on this page checks it. Whether a translated statement means what Lean's does is a separate
+    question: see <code>antt/mathlib/TRUST.md</code>. Translation: Anthropic, Apache-2.0; Mathlib: its authors,
+    Apache-2.0. This page: community, Apache-2.0.</p>
+  <p id="built"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
