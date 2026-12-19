@@ -149,6 +149,26 @@ python3 community/proofloop/bench.py run all --model … --out runs/…
 run on, so when the tasks are retired and published, anyone can check that they are the ones
 committed to and recheck every receipt with `proofloop.py verify`.
 
+## A short skill for small models
+
+`skills/antt-short.md` is a quarter the length of upstream's skill (about 700 words against
+2,900), for models with little room for context. It has one worked file, ten rules, and a table
+from each refusal the kernel gives to what to write. The table was built from refusals actually
+seen while writing these tasks. `skills/check_skill.py` has the kernel check its code, and CI
+runs it.
+
+Whether it helps is an open question, and `bench.py` can answer it on your machine:
+
+```sh
+python3 community/proofloop/bench.py run all --model qwen2.5-coder:7b --repeats 5 --out runs/full
+python3 community/proofloop/bench.py run all --model qwen2.5-coder:7b --repeats 5 --out runs/short \
+    --skill community/proofloop/skills/antt-short.md
+```
+
+Both runs record the same model name, so `--compare` cannot tell them apart. Summarize each run
+folder on its own and compare the two tables, or give the runs different model labels through
+your server's model aliases.
+
 ## Comparing models honestly
 
 - Fix the rounds, temperature and reference text before the run, and report all of them.
