@@ -45,6 +45,7 @@ def main() -> int:
     ap.add_argument("--antt", default=str(REPO / "antt" / "target" / "release" / "antt"))
     ap.add_argument("--timeout", type=float, default=120)
     args = ap.parse_args()
+    args.antt = str(pathlib.Path(args.antt).resolve())  # (it runs from a temporary folder)
 
     with tempfile.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)

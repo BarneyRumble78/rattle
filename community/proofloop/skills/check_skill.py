@@ -23,6 +23,7 @@ def main() -> int:
     ap.add_argument("skills", nargs="*", default=[str(p) for p in sorted(HERE.glob("*.md"))])
     ap.add_argument("--antt", default=str(REPO / "antt" / "target" / "release" / "antt"))
     args = ap.parse_args()
+    args.antt = str(pathlib.Path(args.antt).resolve())  # (it runs from a temporary folder)
     lib = REPO / "antt" / "lib"
     bad = 0
     for skill in args.skills:
